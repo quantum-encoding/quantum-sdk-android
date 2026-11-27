@@ -30,6 +30,22 @@ class QuantumApiException(
 
     /** True if this is a 404 not found response. */
     val isNotFound: Boolean get() = statusCode == 404
+
+    /**
+     * The model the gateway names in place of a deprecated one (the
+     * Qai-Model-Replacement header on MODEL_DEPRECATED); null otherwise.
+     * Set by the SDK after construction so the constructor keeps its
+     * signature.
+     */
+    var replacement: String? = null
+        internal set
+
+    /**
+     * True if the request named a model the gateway no longer serves (400
+     * MODEL_DEPRECATED). Retrying with the same model will not help;
+     * [replacement] names the one to use.
+     */
+    val isModelDeprecated: Boolean get() = code == "MODEL_DEPRECATED"
 }
 
 /**

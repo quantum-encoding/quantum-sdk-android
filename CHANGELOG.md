@@ -9,6 +9,29 @@ whose route was retired on 10 Nov 2026, or never existed, are gone: each one
 could only get a 404. Collection search now reaches its real route and speaks
 its wire format.
 
+### Added (model deprecation, gateway 2026-11-19)
+- `ModelInfo.deprecated` and `ModelInfo.replacement` from `/qai/v1/models`.
+- A request naming a deprecated model is refused with 400 `MODEL_DEPRECATED`:
+  `QuantumApiException.isModelDeprecated`, and `QuantumApiException.replacement`
+  from the `Qai-Model-Replacement` header. The exception's constructor is
+  unchanged. `ModelInfo`'s constructor gains two trailing defaulted
+  parameters: source compatible, but code compiled against an earlier SDK
+  that constructs or copies a `ModelInfo` must be recompiled.
+
+### Fixed (pricing)
+- `getPricing()` threw on every call: the gateway sends `pricing` as an
+  object keyed by model id and the SDK decoded a list. It now returns a list
+  sorted by id, each entry's `id` set from its key.
+
+### Build
+- Kotlin 2.1.10 → 2.4.21, Android Gradle Plugin 8.7.3 → 8.13.2, Gradle
+  8.12 → 8.14.3, kotlinx-coroutines 1.8.1 → 1.11.0, kotlinx-serialization
+  1.6.3 → 1.13.0. `kotlinOptions` moved to `kotlin { compilerOptions }`
+  (an error under Kotlin 2.4). A consumer compiles against Kotlin 2.4
+  metadata, so it needs Kotlin 2.3 or newer.
+- OkHttp stays on 4.12.0: 5.5.1 requires consumers to compile against
+  Android API 37, beyond what AGP 8.13 supports.
+
 ### Removed (breaking)
 - `collectionsDocuments` and its type `CollectionDocument`. It called
   `GET /qai/v1/rag/collections/{id}/documents`, a route the gateway has never

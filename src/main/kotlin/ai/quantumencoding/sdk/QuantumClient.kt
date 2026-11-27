@@ -728,11 +728,15 @@ class QuantumClient(
     }
 
     /**
-     * Get the complete pricing table for all models.
+     * Get the complete pricing table for all models, sorted by model id. The
+     * gateway sends an object keyed by model id; each entry's [PricingInfo.id]
+     * is its key.
      */
     suspend fun getPricing(): List<PricingInfo> {
         val (data, _) = http.doJson<PricingResponseBody>("GET", "/qai/v1/pricing")
-        return data.pricing
+        return data.pricing.entries
+            .sortedBy { it.key }
+            .map { (id, info) -> info.copy(id = id) }
     }
 
     // ── Account ──────────────────────────────────────────────────────

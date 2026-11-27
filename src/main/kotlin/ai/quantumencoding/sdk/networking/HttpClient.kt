@@ -263,6 +263,6 @@ internal class HttpClient(
             code = code,
             message = message,
             requestId = requestId.ifEmpty { null },
-        )
+        ).apply { replacement = response.header("Qai-Model-Replacement") }
     }
 }

@@ -110,6 +110,13 @@ data class ModelInfo(
     @SerialName("display_name") val displayName: String = "",
     @SerialName("input_per_million") val inputPerMillion: Double = 0.0,
     @SerialName("output_per_million") val outputPerMillion: Double = 0.0,
+    /**
+     * True when the gateway still lists and prices the model but refuses a
+     * request naming it (400 MODEL_DEPRECATED). False for served models.
+     */
+    val deprecated: Boolean = false,
+    /** The model to use instead of a deprecated one. */
+    val replacement: String? = null,
 )
 
 /**
@@ -133,11 +140,11 @@ internal data class ModelsResponseBody(
 )
 
 /**
- * Response wrapper for pricing list.
+ * Response wrapper for pricing: an object keyed by model id.
  */
 @Serializable
 internal data class PricingResponseBody(
-    val pricing: List<PricingInfo> = emptyList(),
+    val pricing: Map<String, PricingInfo> = emptyMap(),
 )
 
 // ── Contact ──────────────────────────────────────────────────────────
